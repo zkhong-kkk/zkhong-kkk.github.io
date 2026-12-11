@@ -1,1 +1,1 @@
-I am a B.Sc. student at Fudan University, where I began my studies in September 2025. My research interests lie in embodied AI and AI for Science (AI4S). Since November 2026, I have been a research intern at the [Shanghai Artificial Intelligence Laboratory](https://www.shlab.org.cn/), where I am fortunate to be advised by [Zhangyang Gao](https://openreview.net/profile?id=~Zhangyang_Gao1).
+I am a B.Sc. student at Fudan University, where I began my studies in September 2025. My research interests lie in embodied AI and AI for Science (AI4S).

@@ -11,11 +11,8 @@ education:
     period: "September 2025 — Present"
 
 research_experience:
-  - organization: "Shanghai Artificial Intelligence Laboratory"
-    role: "Research Intern"
-    period: "November 2026 — Present"
-    description: "Conducting research on AI for Science (AI4S), advised by Zhangyang Gao."
-    url: "https://www.shlab.org.cn/"
+
+    
   - organization: "School of Data Science (SDS), Fudan University"
     role: "Research Intern"
     period: "March 2026 — September 2026"
