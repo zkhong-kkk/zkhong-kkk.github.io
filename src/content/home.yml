@@ -1,0 +1,24 @@
+research:
+  - title: "Embodied AI"
+    description: "Exploring world action models (WAMs) and vision-language-action (VLA) models."
+  - title: "AI for Science (AI4S)"
+    description: "Exploring how artificial intelligence can support scientific understanding and discovery."
+
+education:
+  - institution: "Fudan University"
+    degree: "B.Sc. Student"
+    department: "School of Information Science and Technology (SIST)"
+    period: "September 2025 — Present"
+
+research_experience:
+  - organization: "Shanghai Artificial Intelligence Laboratory"
+    role: "Research Intern"
+    period: "November 2026 — Present"
+    description: "Conducting research on AI for Science (AI4S), advised by Zhangyang Gao."
+    url: "https://www.shlab.org.cn/"
+  - organization: "School of Data Science (SDS), Fudan University"
+    role: "Research Intern"
+    period: "March 2026 — September 2026"
+    description: "Conducted research on 3D AIGC and human-computer interaction (HCI)."
+    advisor: "Siming Chen"
+    advisor_url: "http://simingchen.me/"

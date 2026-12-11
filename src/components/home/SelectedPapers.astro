@@ -39,6 +39,7 @@ const venueStyles: Record<string, { bg: string; text: string; dot: string }> = {
 };
 ---
 
+{config.pages.publications && selectedPubs.length > 0 && (
 <section class="animate-on-scroll">
   <div class="flex items-center justify-between mb-6">
     <h2 class="text-xl font-semibold">Selected Publications</h2>
@@ -106,3 +107,4 @@ const venueStyles: Record<string, { bg: string; text: string; dot: string }> = {
     ))}
   </div>
 </section>
+)}

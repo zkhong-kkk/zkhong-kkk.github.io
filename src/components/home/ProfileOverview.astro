@@ -1,0 +1,154 @@
+---
+import { getConfig } from '@lib/config';
+import fs from 'node:fs';
+import path from 'node:path';
+import YAML from 'yaml';
+
+const config = getConfig();
+
+interface ResearchItem {
+  title: string;
+  description: string;
+}
+
+interface EducationItem {
+  institution: string;
+  degree: string;
+  department: string;
+  period: string;
+}
+
+interface ExperienceItem {
+  organization: string;
+  role: string;
+  period: string;
+  description: string;
+  url?: string;
+  advisor?: string;
+  advisor_url?: string;
+}
+
+let research: ResearchItem[] = [];
+let education: EducationItem[] = [];
+let researchExperience: ExperienceItem[] = [];
+
+try {
+  const contentPath = path.resolve(process.cwd(), 'src/content/home.yml');
+  const content = YAML.parse(fs.readFileSync(contentPath, 'utf-8'));
+  research = content.research || [];
+  education = content.education || [];
+  researchExperience = content.research_experience || [];
+} catch {}
+---
+
+<div class="mt-14 space-y-12">
+  <section class="animate-on-scroll" aria-labelledby="research-focus-heading">
+    <div class="mb-5">
+      <p class="text-sm font-medium uppercase tracking-[0.18em] text-[var(--color-accent)]">What I explore</p>
+      <h2 id="research-focus-heading" class="mt-1 text-2xl font-semibold">Research Focus</h2>
+    </div>
+    <div class="grid gap-5 md:grid-cols-2">
+      {research.map((item, index) => (
+        <article class="card-hover relative overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-card-bg)] p-6">
+          <div class="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[var(--color-accent)] opacity-[0.07]"></div>
+          <div class="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-accent)]/10 text-[var(--color-accent)]">
+            {index === 0 ? (
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.75h4.5M12 3.75v3m-6.75 5.5h13.5M7.5 12.25v5m9-5v5M4.75 20h5.5v-2.75h-5.5V20Zm9 0h5.5v-2.75h-5.5V20ZM9.25 9.5h5.5V6.75h-5.5V9.5Z" />
+              </svg>
+            ) : (
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 4.5h5M10 4.5v4.2l-4.7 7.8A2 2 0 0 0 7 19.5h10a2 2 0 0 0 1.7-3l-4.7-7.8V4.5m-6.2 9h8.4" />
+              </svg>
+            )}
+          </div>
+          <h3 class="text-lg font-semibold">{item.title}</h3>
+          <p class="mt-2 text-sm leading-6 text-[var(--color-text-secondary)]">{item.description}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  {researchExperience.length > 0 && (
+    <section class="animate-on-scroll" aria-labelledby="research-experience-heading">
+      <div class="mb-6">
+        <p class="text-sm font-medium uppercase tracking-[0.18em] text-[var(--color-accent)]">Where I have worked</p>
+        <h2 id="research-experience-heading" class="mt-1 text-2xl font-semibold">Research Experience</h2>
+      </div>
+      <div class="relative space-y-5 before:absolute before:bottom-5 before:left-[0.68rem] before:top-5 before:w-px before:bg-[var(--color-border)]">
+        {researchExperience.map((item, index) => (
+          <article class="group relative pl-10">
+            <span class="absolute left-0 top-6 z-10 flex h-[1.4rem] w-[1.4rem] items-center justify-center rounded-full border-4 border-[var(--color-bg)] bg-[var(--color-accent)] shadow-sm" aria-hidden="true">
+              <span class="h-1.5 w-1.5 rounded-full bg-white"></span>
+            </span>
+            <div class="card-hover rounded-2xl border border-[var(--color-border)] bg-[var(--color-card-bg)] p-6">
+              <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
+                <div>
+                  <div class="mb-2 flex flex-wrap items-center gap-2">
+                    <span class="rounded-full bg-[var(--color-accent)]/10 px-2.5 py-1 text-xs font-semibold text-[var(--color-accent)]">{item.role}</span>
+                    {index === 0 && <span class="rounded-full border border-[var(--color-border)] px-2.5 py-1 text-xs text-[var(--color-text-secondary)]">Current</span>}
+                  </div>
+                  <h3 class="text-lg font-semibold">
+                    {item.url ? <a href={item.url} target="_blank" rel="noopener noreferrer">{item.organization}</a> : item.organization}
+                  </h3>
+                  {item.advisor && (
+                    <p class="mt-1 text-sm text-[var(--color-text-secondary)]">
+                      Advised by {item.advisor_url ? (
+                        <a href={item.advisor_url} target="_blank" rel="noopener noreferrer">{item.advisor}</a>
+                      ) : item.advisor}
+                    </p>
+                  )}
+                </div>
+                <p class="shrink-0 text-xs font-semibold uppercase tracking-wider text-[var(--color-accent)]">{item.period}</p>
+              </div>
+              <p class="mt-4 border-t border-[var(--color-border)] pt-4 text-sm leading-6 text-[var(--color-text-secondary)]">{item.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="animate-on-scroll" aria-labelledby="education-heading">
+    <div class="mb-6">
+      <p class="text-sm font-medium uppercase tracking-[0.18em] text-[var(--color-accent)]">Academic background</p>
+      <h2 id="education-heading" class="mt-1 text-2xl font-semibold">Education</h2>
+    </div>
+    <div class="space-y-5">
+      {education.map(item => (
+        <article class="card-hover flex flex-col gap-5 rounded-2xl border border-[var(--color-border)] bg-[var(--color-card-bg)] p-6 sm:flex-row sm:items-center">
+          <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[var(--color-accent)]/10 text-[var(--color-accent)]">
+            <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m3 10 9-5 9 5-9 5-9-5Zm3 2.2V17c2.9 2.1 9.1 2.1 12 0v-4.8M21 10v6" />
+            </svg>
+          </div>
+          <div class="min-w-0 flex-1">
+            <h3 class="text-lg font-semibold">{item.institution}</h3>
+            <p class="mt-1 text-sm text-[var(--color-text-secondary)]">{item.degree} · {item.department}</p>
+          </div>
+          <p class="shrink-0 rounded-full bg-[var(--color-accent)]/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--color-accent)]">{item.period}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="animate-on-scroll relative overflow-hidden rounded-3xl border border-[var(--color-border)] bg-[var(--color-card-bg)] p-7 sm:p-9" aria-labelledby="contact-heading">
+    <div class="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[var(--color-accent)] opacity-[0.08]"></div>
+    <div class="absolute -bottom-20 right-24 h-36 w-36 rounded-full bg-[var(--color-accent)] opacity-[0.04]"></div>
+    <div class="relative flex flex-col justify-between gap-7 md:flex-row md:items-center">
+      <div>
+        <p class="text-sm font-medium uppercase tracking-[0.18em] text-[var(--color-accent)]">Get in touch</p>
+        <h2 id="contact-heading" class="mt-1 text-2xl font-semibold">Contact</h2>
+        <p class="mt-3 max-w-xl text-sm leading-6 text-[var(--color-text-secondary)]">The best ways to reach me and follow my work.</p>
+      </div>
+      <div class="flex shrink-0 flex-wrap gap-3">
+        <a class="btn-primary" href={`mailto:${config.profile.email}`}>
+          Email me
+        </a>
+        <a class="inline-flex items-center gap-2 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg)] px-5 py-2.5 text-sm font-medium text-[var(--color-text)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] hover:no-underline" href={config.social.github} target="_blank" rel="noopener noreferrer">
+          GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+</div>

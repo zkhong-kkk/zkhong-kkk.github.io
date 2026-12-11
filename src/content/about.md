@@ -1,11 +1,1 @@
-I am an Assistant Professor of Computer Science at Greendale University, where I lead the **Language, Learning & Fairness Lab (LLF Lab)**. My research sits at the intersection of machine learning, natural language processing, and AI ethics.
-
-## Research Interests
-
-- **Efficient Knowledge Transfer**: Developing methods for transferring knowledge across tasks and domains with minimal computational overhead.
-- **Low-Resource NLP**: Building robust language technologies that work for underserved languages and communities.
-- **AI Fairness**: Creating machine learning systems that are fair, transparent, and accountable.
-
-## Background
-
-Before joining Greendale, I completed my PhD at MIT. I received my BS in Computer Science from UC Berkeley, graduating with highest honors. I have published 40+ papers at top venues including ICML, NeurIPS, ACL, EMNLP, and AAAI.
+I am a B.Sc. student at Fudan University, where I began my studies in September 2025. My research interests lie in embodied AI and AI for Science (AI4S). Since November 2026, I have been a research intern at the [Shanghai Artificial Intelligence Laboratory](https://www.shlab.org.cn/), where I am fortunate to be advised by [Zhangyang Gao](https://openreview.net/profile?id=~Zhangyang_Gao1).

@@ -2,50 +2,44 @@
 # Edit this file to configure your site. Toggle pages, set info, customize theme.
 
 site:
-  title: "Richard D. Sanchez"
-  description: "Assistant Professor of Computer Science"
-  url: "https://username.github.io"
+  title: "Zekun Hong"
+  description: "B.Sc. Student at Fudan University"
+  url: "https://zkhong-kkk.github.io"
   language: "en"
 
 profile:
-  name: "Richard Daniel Sanchez"
-  position: "Assistant Professor"
-  affiliation: "Department of Computer Science"
-  university: "Greendale University"
-  email: "r.sanchez@greendale.edu"
-  avatar: "/images/avatar.svg"
-  bio: "I am an Assistant Professor of Computer Science at Greendale University. My research focuses on machine learning, natural language processing, and AI for social good."
-  bio_short: "Researching ML, NLP, and AI for social good."
+  name: "Zekun Hong"
+  position: "B.Sc. Student"
+  affiliation: "School of Information Science and Technology (SIST)"
+  university: "Fudan University"
+  email: "25300740018@m.fudan.edu.cn"
+  avatar: "/images/avatar.jpg"
+  bio: "I am a B.Sc. student at Fudan University, where I began my studies in September 2025. My research interests lie in embodied AI and AI for Science (AI4S). Since November 2026, I have been a research intern at the [Shanghai Artificial Intelligence Laboratory](https://www.shlab.org.cn/), where I am fortunate to be advised by [Zhangyang Gao](https://openreview.net/profile?id=~Zhangyang_Gao1)."
+  bio_short: "Researching embodied AI and AI for Science (AI4S)."
 
 social:
-  google_scholar: "https://scholar.google.com/citations?user=XXXXXXX"
-  github: "https://github.com/username"
-  twitter: "https://twitter.com/username"
-  linkedin: "https://linkedin.com/in/username"
-  orcid: "https://orcid.org/0000-0000-0000-0000"
-  semantic_scholar: ""
-  dblp: ""
-  email: "r.sanchez@greendale.edu"
+  github: "https://github.com/zkhong-kkk"
+  email: "25300740018@m.fudan.edu.cn"
 
 pages:
   about: true
-  publications: true
-  cv: true
-  projects: true
-  news: true
-  teaching: true
-  talks: true
-  awards: true
-  team: true
-  positions: true
-  collaborators: true
-  service: true
-  repositories: true
-  blog: true
-  gallery: true
-  books: true
-  media: true
-  travel: true
+  publications: false
+  cv: false
+  projects: false
+  news: false
+  teaching: false
+  talks: false
+  awards: false
+  team: false
+  positions: false
+  collaborators: false
+  service: false
+  repositories: false
+  blog: false
+  gallery: false
+  books: false
+  media: false
+  travel: false
 
 theme:
   cursor_spotlight: false
@@ -53,10 +47,10 @@ theme:
   palette: "default"
   random_theme: false
   avatars:
-    - "/images/avatar.svg"
+    - "/images/avatar.jpg"
 
 publications:
-  author_name: "Richard Daniel Sanchez"
+  author_name: "Zekun Hong"
   bibtex_file: "papers.bib"
   group_by_year: true
   show_badges: true
